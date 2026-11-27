@@ -1,11 +1,11 @@
 {
   "schema": "jurilix.llama-patch.v1",
-  "id": "b12623-jurilix1",
+  "id": "b12623-jurilix2",
   "upstreamRepository": "ggml-org/llama.cpp",
   "upstreamTag": "b12623",
   "upstreamCommit": "e6d624b9a4b95c6b52f5ca384d70b75581f9821a",
-  "patch": "scripts/finetune/patches/llama-cpp-jurilix-b12623-2026-11-22.diff",
-  "patchSha256": "73c8b7471cf62669812ba1c08b849e145a6b6a7b0e3bbcdf45924cccda62c3c7",
+  "patch": "scripts/finetune/patches/llama-cpp-jurilix-b12623-jurilix2-2026-11-27.diff",
+  "patchSha256": "af701a99bd52ed18d754cccafe7d30c61ccb260c8ea797b428cebb0b760654a7",
   "tests": [
     "test-chat",
     "test-chat-peg-parser",

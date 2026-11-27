@@ -26,9 +26,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDITED_CORE = {
-    "id": "b12623-jurilix1",
+    "id": "b12623-jurilix2",
     "upstreamCommit": "e6d624b9a4b95c6b52f5ca384d70b75581f9821a",
-    "patchSha256": "73c8b7471cf62669812ba1c08b849e145a6b6a7b0e3bbcdf45924cccda62c3c7",
+    "patchSha256": "af701a99bd52ed18d754cccafe7d30c61ccb260c8ea797b428cebb0b760654a7",
 }
 UPSTREAM = {
     "llama-b12623-bin-win-cuda-12.4-x64.zip": (357973345, "a911b782eb608e56028d015c5483661a510f109d09e5230939a714e6db1138ed"),
