@@ -8,7 +8,7 @@ from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SPEC = importlib.util.spec_from_file_location("compose_cuda", ROOT / "scripts/compose-cuda-runtime-b12973.py")
+SPEC = importlib.util.spec_from_file_location("compose_cuda", ROOT / "scripts/compose-cuda-runtime-b13002.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 SPLIT_SPEC = importlib.util.spec_from_file_location("split_cuda", ROOT / "scripts/split-cuda-runtime.py")
@@ -39,18 +39,18 @@ class B12973CudaCompositionTests(unittest.TestCase):
                      patch.object(MODULE.platform,'machine',return_value='AMD64'), \
                      patch.object(MODULE,'download') as downloads, \
                      patch.object(MODULE.subprocess,'run') as commands:
-                    with self.assertRaisesRegex(ValueError,'exact audited b12973 core'):
+                    with self.assertRaisesRegex(ValueError,'exact audited b13002 core'):
                         MODULE.compose(receipt,root/'output',root/'cache')
                     downloads.assert_not_called()
                     commands.assert_not_called()
                 self.assertFalse((root/'output').exists())
 
-    def test_uses_exact_official_b12973_plugin_and_documents_mixed_components(self):
-        self.assertEqual(MODULE.UPSTREAM['llama-b12973-bin-win-cuda-12.4-x64.zip'],
-            (375547479,'a66111df88e53aef4cfb17309be34b5f368b8a072168efbf8764b49a7dff7aa2'))
+    def test_uses_exact_official_b13002_plugin_and_documents_mixed_components(self):
+        self.assertEqual(MODULE.UPSTREAM['llama-b13002-bin-win-cuda-12.4-x64.zip'],
+            (375603440,'edbc0052f5fdb4e4c79d65a47a4eccdd0556128d88b4675f16b69e687364eb40'))
         with tempfile.TemporaryDirectory() as directory:
             _, receipt = self.compose_fixture(Path(directory))
-        self.assertTrue(all(source['tag']=='b12973' for source in receipt['composition']['cudaSources']))
+        self.assertTrue(all(source['tag']=='b13002' for source in receipt['composition']['cudaSources']))
         self.assertIn('Jurilix-specific CUDA fusions are not compiled', receipt['composition']['scope'])
         self.assertFalse(receipt['composition']['gpuInferenceQualified'])
 

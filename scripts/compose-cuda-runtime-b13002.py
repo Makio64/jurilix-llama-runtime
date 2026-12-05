@@ -2,7 +2,7 @@
 """Combine the tested patched Windows runtime with its unchanged upstream CUDA plugin.
 
 The patched core/server is the passing native Jurilix CPU build. CUDA kernels
-come from the unmodified official b12973 plugin, so Jurilix-specific CUDA
+come from the unmodified official b13002 plugin, so Jurilix-specific CUDA
 fusions are not part of this package. GGML checks the plugin ABI on loading.
 This recipe retains exact upstream CUDA 12.4 DLL and redistributables,
 then requires native Windows import resolution and server device discovery.
@@ -26,12 +26,12 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDITED_CORE = {
-    "id": "b12973-jurilix1",
-    "upstreamCommit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
-    "patchSha256": "a228cc0811bf2bffe1c087871334156f4d526b5aefe5045f59d582f5ef25e393",
+    "id": "b13002-jurilix1",
+    "upstreamCommit": "e339c7d31d5c8eeba9d874277289071a4600c6f3",
+    "patchSha256": "4da580f7fe3247da95d643f0537946a17e8108771a7d76d12f23cea21018b2c5",
 }
 UPSTREAM = {
-    "llama-b12973-bin-win-cuda-12.4-x64.zip": (375547479, "a66111df88e53aef4cfb17309be34b5f368b8a072168efbf8764b49a7dff7aa2"),
+    "llama-b13002-bin-win-cuda-12.4-x64.zip": (375603440, "edbc0052f5fdb4e4c79d65a47a4eccdd0556128d88b4675f16b69e687364eb40"),
     "cudart-llama-bin-win-cuda-12.4-x64.zip": (391443627, "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"),
 }
 
@@ -86,7 +86,7 @@ def download(name: str, cache: Path) -> Path:
     cache.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         request = urllib.request.Request(
-            f"https://github.com/ggml-org/llama.cpp/releases/download/b12973/{name}",
+            f"https://github.com/ggml-org/llama.cpp/releases/download/b13002/{name}",
             headers={"User-Agent": "jurilix-runtime-build/1"})
         with urllib.request.urlopen(request, timeout=120) as response, path.open("xb") as stream:
             copied = 0
@@ -167,7 +167,7 @@ def compose(receipt_path: Path, output: Path, cache: Path) -> dict:
         raise FileExistsError("Output exists; reconcile before retrying")
     base, files = verified_files(receipt_path)
     if any(base.get(key) != expected for key, expected in AUDITED_CORE.items()):
-        raise ValueError("This official CUDA plugin is compatible only with the exact audited b12973 core")
+        raise ValueError("This official CUDA plugin is compatible only with the exact audited b13002 core")
     # Validate all archived parser-test evidence before creating a package.
     evidence = []
     for test in base["tests"]:
@@ -189,7 +189,7 @@ def compose(receipt_path: Path, output: Path, cache: Path) -> dict:
                 if basename in files:
                     raise ValueError("CUDA dependency would overwrite a tested runtime file")
                 files[basename] = bundle.read(member)
-        sources.append({"repository": "ggml-org/llama.cpp", "tag": "b12973", "filename": name,
+        sources.append({"repository": "ggml-org/llama.cpp", "tag": "b13002", "filename": name,
                         "bytes": UPSTREAM[name][0], "sha256": UPSTREAM[name][1]})
     output.mkdir(parents=True)
     stage = output / "runtime"

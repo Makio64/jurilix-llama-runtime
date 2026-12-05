@@ -118,7 +118,7 @@ jobs:
         run: |
           $receipts = @(Get-ChildItem 'tmp/ci/gemma-runtime-win-cpu-x64' -Recurse -Filter "llama-$env:RUNTIME_ID-bin-win-cpu-x64.json")
           if ($receipts.Count -ne 1) { throw 'Expected one exact native CPU receipt' }
-          python scripts/compose-cuda-runtime-b12973.py --cpu-receipt $receipts[0].FullName --output tmp/ci/gemma-runtime-win-cuda-x64/native-cuda
+          python scripts/compose-cuda-runtime-b13002.py --cpu-receipt $receipts[0].FullName --output tmp/ci/gemma-runtime-win-cuda-x64/native-cuda
           if ($LASTEXITCODE -ne 0) { throw 'CUDA composition or native probes failed' }
       - name: Split bounded CUDA packages
         shell: pwsh
